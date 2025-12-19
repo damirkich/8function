@@ -1,4 +1,4 @@
-function logItems(array) {
+const logItems = function (array) {
     for (let i = 0; i < array.length; i++) {
         console.log(`${i + 1} - ${array[i]}`);
     }
@@ -10,7 +10,7 @@ logItems(['Banana', 'Cherry', 'Orange', 'Lemon']);
 /////////////////
 
 
-function calculatePrice(message, pricePerWord) {
+const calculatePrice = function (message, pricePerWord) {
     const words = message.split(' ');
     return words.length * pricePerWord;
 }
@@ -24,7 +24,7 @@ console.log(calculatePrice('lemons are yellow', 15));
 //////////
 
 
-function findLongesWord(string) {
+const findLongesWord = function (string) {
     const words2 = string.split(' ');
     let longestWord = '';
     for (let word of words2) {
@@ -45,7 +45,7 @@ console.log(findLongesWord("up"));
 ////////
 
 
-function stringSlice(string) {
+const stringSlice = function (string) {
     if(string.length <= 40) {
         return string
     } else {
@@ -60,7 +60,7 @@ console.log(stringSlice("The presence of the lost souls cannot be sensed, as onl
 //////
 
 
-function checkForSpam(message) {
+const checkForSpam = function (message) {
     const lowerCaseMessage = message.toLowerCase();
     return lowerCaseMessage.includes('spam') || lowerCaseMessage.includes('sale');
 }
