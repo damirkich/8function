@@ -40,3 +40,35 @@ const registerInputs = ['username', 'password', 'passwordConfirm', 'email'];
   if(!user.name) return
   if(user.age < 18) return;
   console.log("Доступ дозволено");
+
+
+
+  /////////////////////////////////////////////////
+
+
+  const logins = ['m4ngoDoge', 'k1widab3st', 'poly1scute', 'aj4xth3m4n'];
+  const loginToFind = 'aj4xth3m4n';
+
+  const loginDetect = function(login) {
+    if (logins.includes(login)) {
+      return "Login found!";
+    } return "login was not found";
+  }
+
+  console.log(loginDetect(loginToFind));
+
+
+
+const findSmallestNumber = function(numbers) {
+  let smallestNumber = numbers[0];
+  for (let i = 0; i < numbers.length; i++) {
+    if(numbers[i] < smallestNumber) {
+      smallestNumber = numbers[i];
+    }
+  }
+  return smallestNumber;
+}
+
+console.log(findSmallestNumber([3, 8, 12, -2, 15])); 
+console.log(findSmallestNumber([100, 54, 8, 12, 47])); 
+console.log(findSmallestNumber([7, 21, 84, 15, 4])); 

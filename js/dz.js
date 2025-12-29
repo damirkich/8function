@@ -80,33 +80,67 @@ let input;
 const numbers = [];
 let total = 0;
 
-while (true) {
-    input = prompt('Enter a number');
-    
 
-    if (input === null) {
-        break;
+function getNumberFromUser() {
+    return prompt('Enter a number');
+}
+
+
+function isValidNumber(value) {
+    const number = Number(value);
+    return !isNaN(number);
+}
+
+
+function processUserInput(inputValue) {
+    if (inputValue === null) {
+        return false; 
     }
     
-
-    const number = Number(input);
-    
-
-    if (isNaN(number)) {
+    if (!isValidNumber(inputValue)) {
         alert('The number you entered is NOT a number. Enter another one.');
-        continue;
+        return null;
     }
     
-
-    numbers.push(number);
+    return Number(inputValue);
 }
 
-
-if (numbers.length > 0) {
-    for (let number of numbers) {
-        total += number;
+function calculateSum(arr) {
+    let sum = 0;
+    for (let number of arr) {
+        sum += number;
     }
-    console.log(`The sum is equal to ${total}`);
-} else {
-    console.log('The array is empty.');
+    return sum;
 }
+
+
+function displayResult(sum, arr) {
+    if (arr.length > 0) {
+        console.log(`The sum is equal to ${sum}`);
+    } else {
+        console.log('The array is empty.');
+    }
+}
+
+
+function main() {
+    while (true) {
+        input = getNumberFromUser();
+        
+        const processedInput = processUserInput(input);
+        
+        if (processedInput === false) {
+            break; 
+        }
+        
+        if (processedInput !== null) {
+            numbers.push(processedInput);
+        }
+       
+    }
+    
+    total = calculateSum(numbers);
+    displayResult(total, numbers);
+}
+
+main();
